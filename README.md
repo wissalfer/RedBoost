@@ -10,7 +10,7 @@ Mini-application qui présente le chiffre d'affaires (CA) de six entrepreneurs a
 
 Prérequis : Java 17 ou plus, Node.js 22.22.3+, 24.15+ ou 26+ (exigé par Angular 22). Maven n'est pas à installer, le wrapper est fourni.
 
-**1. API**, sur http://localhost:8080/api/suivi
+**1. API**, sur http://localhost:8081/api/suivi
 
 ```bash
 cd backend
@@ -107,3 +107,5 @@ Vérifications faites avec l'assistant :
 - résultats recalculés par un script Python indépendant du code Java, avec les mêmes valeurs ;
 - 9 tests unitaires sur les calculs et les signalements, 4 tests sur l'interface ;
 - affichage contrôlé à 320, 360, 768 et 1280 px, sans débordement horizontal.
+
+Pour cette reprise, j'ai lancé les 10 tests Maven du backend avec succès (`BUILD SUCCESS`) et vérifié la configuration du frontend sur le port 4200 avec l'API sur le port 8081.
