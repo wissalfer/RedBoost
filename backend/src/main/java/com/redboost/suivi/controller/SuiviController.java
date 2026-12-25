@@ -1,7 +1,11 @@
-package com.redboost.suivi;
+package com.redboost.suivi.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.redboost.suivi.dto.Suivi;
+import com.redboost.suivi.repository.EntrepreneurRepository;
+import com.redboost.suivi.service.SuiviService;
 
 @RestController
 public class SuiviController {

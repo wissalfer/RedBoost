@@ -1,10 +1,11 @@
-
-package com.redboost.suivi;
+package com.redboost.suivi.repository;
 
 import java.math.BigDecimal;
 import java.util.List;
 
 import org.springframework.stereotype.Repository;
+
+import com.redboost.suivi.model.Entrepreneur;
 
 /** Données de l'énoncé, en mémoire. À remplacer par un accès base de données si la saisie devient nécessaire. */
 @Repository

@@ -1,4 +1,4 @@
-package com.redboost.suivi;
+package com.redboost.suivi.controller;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -10,8 +10,12 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.web.servlet.MockMvc;
 
+import com.redboost.suivi.repository.EntrepreneurRepository;
+import com.redboost.suivi.service.DetecteurAnomalies;
+import com.redboost.suivi.service.SuiviService;
+
 @WebMvcTest(SuiviController.class)
-@Import({ EntrepreneurRepository.class, SuiviService.class })
+@Import({ EntrepreneurRepository.class, DetecteurAnomalies.class, SuiviService.class })
 class SuiviControllerTest {
 
     @Autowired

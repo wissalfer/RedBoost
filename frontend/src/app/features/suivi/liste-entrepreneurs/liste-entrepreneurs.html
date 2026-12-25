@@ -1,0 +1,58 @@
+<section aria-labelledby="titre-liste">
+  <h2 id="titre-liste">Par entrepreneur</h2>
+  <!-- Les rôles explicites conservent la sémantique du tableau quand le CSS le présente en cartes. -->
+  <table role="table">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th role="columnheader" scope="col">Entrepreneur</th>
+        <th role="columnheader" scope="col" class="nombre">Départ</th>
+        <th role="columnheader" scope="col" class="nombre">Mi-parcours</th>
+        <th role="columnheader" scope="col" class="nombre">Fin</th>
+        <th role="columnheader" scope="col" class="nombre">Évolution</th>
+        <th role="columnheader" scope="col">À savoir</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      @for (ligne of entrepreneurs(); track ligne.nom) {
+        <tr role="row">
+          <th role="rowheader" scope="row" class="nom">{{ ligne.nom }}</th>
+          @for (
+            mesure of [
+              { libelle: 'Départ', valeur: ligne.depart },
+              { libelle: 'Mi-parcours', valeur: ligne.miParcours },
+              { libelle: 'Fin', valeur: ligne.fin },
+            ];
+            track mesure.libelle
+          ) {
+            <td role="cell" class="nombre mesure" [attr.data-libelle]="mesure.libelle">
+              @if (mesure.valeur === null) {
+                <span class="manquante">Manquant</span>
+              } @else {
+                {{ montant(mesure.valeur) }}
+              }
+            </td>
+          }
+          <td
+            role="cell"
+            class="nombre evolution"
+            [class.hausse]="(ligne.variation ?? 0) > 0"
+            [class.baisse]="(ligne.variation ?? 0) < 0"
+          >
+            {{ evolution(ligne.evolutionPourcent, ligne.variation) }}
+          </td>
+          <td role="cell" class="notes">
+            @for (signalement of ligne.signalements; track signalement.message) {
+              <p [class.atypique]="signalement.type === 'VALEUR_ATYPIQUE'">
+                {{ signalement.message }}
+              </p>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr role="row">
+          <td role="cell" colspan="6">Aucun entrepreneur à afficher.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

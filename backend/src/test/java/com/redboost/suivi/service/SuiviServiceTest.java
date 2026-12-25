@@ -1,4 +1,4 @@
-package com.redboost.suivi;
+package com.redboost.suivi.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -9,14 +9,17 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-import com.redboost.suivi.Suivi.Ligne;
-import com.redboost.suivi.Suivi.Signalement;
-import com.redboost.suivi.Suivi.Signalement.Type;
-import com.redboost.suivi.Suivi.Total;
+import com.redboost.suivi.dto.LigneSuivi;
+import com.redboost.suivi.dto.Signalement;
+import com.redboost.suivi.dto.Suivi;
+import com.redboost.suivi.dto.TotalGroupe;
+import com.redboost.suivi.dto.TypeSignalement;
+import com.redboost.suivi.model.Entrepreneur;
+import com.redboost.suivi.repository.EntrepreneurRepository;
 
 class SuiviServiceTest {
 
-    private final SuiviService service = new SuiviService();
+    private final SuiviService service = new SuiviService(new DetecteurAnomalies());
     private final Suivi suivi = service.calculer(new EntrepreneurRepository().findAll());
 
     @Test
@@ -31,24 +34,24 @@ class SuiviServiceTest {
     void neCalculeRienSansMesureDeFin() {
         assertNull(ligne("E2").evolutionPourcent());
         assertNull(ligne("E2").variation());
-        assertEquals(List.of(Type.DONNEE_MANQUANTE), types("E2"));
+        assertEquals(List.of(TypeSignalement.DONNEE_MANQUANTE), types("E2"));
     }
 
     @Test
     void donneLaVariationEnMontantQuandLeDepartEstNul() {
         assertNull(ligne("E3").evolutionPourcent());
         assertEquals(new BigDecimal("1500"), ligne("E3").variation());
-        assertEquals(List.of(Type.DEPART_NUL), types("E3"));
+        assertEquals(List.of(TypeSignalement.DEPART_NUL), types("E3"));
     }
 
     @Test
     void signaleLeMiParcoursManquantSansBloquerLeCalcul() {
-        assertEquals(List.of(Type.DONNEE_MANQUANTE), types("E4"));
+        assertEquals(List.of(TypeSignalement.DONNEE_MANQUANTE), types("E4"));
     }
 
     @Test
     void signaleSeulementE6CommeAtypique() {
-        assertEquals(List.of(Type.VALEUR_ATYPIQUE), types("E6"));
+        assertEquals(List.of(TypeSignalement.VALEUR_ATYPIQUE), types("E6"));
         assertTrue(ligne("E6").signalements().get(0).message().contains("multiplié par 10 "));
         assertEquals(List.of("E6"), suivi.groupe().atypiques());
         assertEquals(List.of(), types("E1"));
@@ -57,7 +60,7 @@ class SuiviServiceTest {
 
     @Test
     void calculeLeGroupeSurLesEntrepreneursComparables() {
-        Total total = suivi.groupe().comparables();
+        TotalGroupe total = suivi.groupe().comparables();
         assertEquals(List.of("E1", "E3", "E4", "E5", "E6"), total.entrepreneurs());
         assertEquals(new BigDecimal("5700"), total.depart());
         assertEquals(new BigDecimal("23100"), total.fin());
@@ -67,7 +70,7 @@ class SuiviServiceTest {
 
     @Test
     void calculeLeGroupeSansLaValeurAtypique() {
-        Total total = suivi.groupe().horsAtypiques();
+        TotalGroupe total = suivi.groupe().horsAtypiques();
         assertEquals(List.of("E1", "E3", "E4", "E5"), total.entrepreneurs());
         assertEquals(new BigDecimal("4700"), total.depart());
         assertEquals(new BigDecimal("8100"), total.fin());
@@ -89,11 +92,11 @@ class SuiviServiceTest {
         assertNull(vide.groupe().horsAtypiques());
     }
 
-    private Ligne ligne(String nom) {
+    private LigneSuivi ligne(String nom) {
         return suivi.entrepreneurs().stream().filter(l -> l.nom().equals(nom)).findFirst().orElseThrow();
     }
 
-    private List<Type> types(String nom) {
+    private List<TypeSignalement> types(String nom) {
         return ligne(nom).signalements().stream().map(Signalement::type).toList();
     }
 

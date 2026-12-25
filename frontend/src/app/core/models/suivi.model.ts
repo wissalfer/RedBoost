@@ -1,10 +1,10 @@
 /** Contrat de GET /api/suivi. Montants en TND, `null` = non renseigné ou non calculable. */
 export interface Suivi {
-  entrepreneurs: Ligne[];
-  groupe: Groupe;
+  entrepreneurs: LigneSuivi[];
+  groupe: SyntheseGroupe;
 }
 
-export interface Ligne {
+export interface LigneSuivi {
   nom: string;
   depart: number | null;
   miParcours: number | null;
@@ -19,14 +19,14 @@ export interface Signalement {
   message: string;
 }
 
-export interface Groupe {
-  comparables: Total;
-  horsAtypiques: Total | null;
+export interface SyntheseGroupe {
+  comparables: TotalGroupe;
+  horsAtypiques: TotalGroupe | null;
   exclus: string[];
   atypiques: string[];
 }
 
-export interface Total {
+export interface TotalGroupe {
   entrepreneurs: string[];
   depart: number;
   fin: number;

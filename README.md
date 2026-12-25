@@ -62,14 +62,30 @@ L'interface arrondit à une décimale, l'API en renvoie deux.
 
 **Valeur atypique (E6)** : le CA passe de 1 500 à 15 000 TND, exactement ×10, ce qui peut être un zéro de trop ou une vraie croissance. Rien ne permet de trancher, donc la valeur n'est ni corrigée ni supprimée : elle est signalée, et le résultat du groupe est affiché avec et sans E6. À titre indicatif, avec 1 500 TND à la fin, le groupe serait à +68,42 %.
 
-**Règle de détection** : un CA multiplié ou divisé par 5 ou plus entre deux mesures connues qui se suivent est signalé. Ce seuil est un choix de ma part, à ajuster avec l'équipe du programme (`SEUIL_ATYPIQUE` dans `SuiviService`).
+**Règle de détection** : un CA multiplié ou divisé par 5 ou plus entre deux mesures connues qui se suivent est signalé. Ce seuil est un choix de ma part, à ajuster avec l'équipe du programme (`SEUIL_ATYPIQUE` dans `DetecteurAnomalies`).
+
+## Structure
+
+```
+backend/src/main/java/com/redboost/suivi/
+  controller/   point d'entrée HTTP
+  service/      calcul des évolutions, détection des anomalies
+  repository/   accès aux données
+  model/        données d'entrée
+  dto/          réponse de l'API
+frontend/src/app/
+  core/         modèles et accès à l'API
+  features/     écrans : synthèse du groupe, liste des entrepreneurs
+  shared/       formatage des montants et pourcentages
+docs/captures/  captures d'écran
+```
 
 ## Choix techniques
 
-- **Spring Boot 4.2 / Java 17** : un seul endpoint, `GET /api/suivi`. Tous les calculs et signalements sont faits côté serveur, dans `SuiviService`, qui se teste sans démarrer Spring.
+- **Spring Boot 4.2 / Java 17** : un seul endpoint, `GET /api/suivi`. Tous les calculs (`SuiviService`) et signalements (`DetecteurAnomalies`) sont faits côté serveur et se testent sans démarrer Spring.
 - **`BigDecimal`** pour les montants, avec un arrondi explicite.
 - **Données en mémoire** : six lignes en lecture seule ne justifient pas une base de données. `EntrepreneurRepository` isole cet accès.
-- **Angular 22** : un composant et `httpResource`, qui gère le chargement, l'erreur et la nouvelle tentative.
+- **Angular 22** : un composant par bloc d'écran et `httpResource`, qui gère le chargement, l'erreur et la nouvelle tentative.
 - **Un seul tableau HTML**, présenté en cartes par le CSS sous 768 px : pas de défilement horizontal à 360 px.
 - **Proxy de développement** (`proxy.conf.json`) : pas de configuration CORS nécessaire.
 - **GitHub Actions** : tests du backend et du frontend à chaque push.
@@ -84,12 +100,10 @@ L'interface arrondit à une décimale, l'API en renvoie deux.
 
 ## Utilisation de l'IA
 
-J'ai utilisé Claude (Anthropic) à partir de l'énoncé pour produire le code, les tests, l'interface, une première version de ce README et les captures.
+J'ai utilisé un assistant d'IA générative, à partir de l'énoncé, pour produire le code, les tests, l'interface, une première version de ce README et les captures.
 
-Vérifications faites avec l'outil :
+Vérifications faites avec l'assistant :
 
 - résultats recalculés par un script Python indépendant du code Java, avec les mêmes valeurs ;
 - 9 tests unitaires sur les calculs et les signalements, 4 tests sur l'interface ;
 - affichage contrôlé à 320, 360, 768 et 1280 px, sans débordement horizontal.
-
-<!-- À COMPLÉTER avant l'envoi : ce que tu as relu, recalculé et testé toi-même, puis supprimer ce commentaire. -->

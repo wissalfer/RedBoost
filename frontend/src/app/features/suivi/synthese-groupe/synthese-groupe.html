@@ -1,0 +1,24 @@
+<section class="groupe" aria-labelledby="titre-groupe">
+  <h2 id="titre-groupe">Évolution du groupe</h2>
+  <dl>
+    <div>
+      <dt>Tous les entrepreneurs comparables</dt>
+      <dd class="chiffre">{{ evolution(groupe().comparables.evolutionPourcent) }}</dd>
+      <dd>{{ montant(groupe().comparables.depart) }} → {{ montant(groupe().comparables.fin) }} TND</dd>
+      <dd>{{ groupe().comparables.entrepreneurs.join(', ') }}</dd>
+    </div>
+    @if (groupe().horsAtypiques; as total) {
+      <div>
+        <dt>Sans {{ groupe().atypiques.join(', ') }}, valeur à confirmer</dt>
+        <dd class="chiffre">{{ evolution(total.evolutionPourcent) }}</dd>
+        <dd>{{ montant(total.depart) }} → {{ montant(total.fin) }} TND</dd>
+        <dd>{{ total.entrepreneurs.join(', ') }}</dd>
+      </div>
+    }
+  </dl>
+  @if (groupe().exclus.length) {
+    <p class="exclus">
+      Non compté, faute de mesure de départ ou de fin : {{ groupe().exclus.join(', ') }}.
+    </p>
+  }
+</section>

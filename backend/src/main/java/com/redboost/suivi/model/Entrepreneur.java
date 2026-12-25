@@ -1,4 +1,4 @@
-package com.redboost.suivi;
+package com.redboost.suivi.model;
 
 import java.math.BigDecimal;
 

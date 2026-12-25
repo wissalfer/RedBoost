@@ -1,15 +1,14 @@
-import { httpResource } from '@angular/common/http';
-import { Component } from '@angular/core';
-import { evolution, montant } from './format';
-import { Suivi } from './suivi';
+import { Component, inject } from '@angular/core';
+import { SuiviService } from './core/services/suivi.service';
+import { ListeEntrepreneursComponent } from './features/suivi/liste-entrepreneurs/liste-entrepreneurs';
+import { SyntheseGroupeComponent } from './features/suivi/synthese-groupe/synthese-groupe';
 
 @Component({
   selector: 'app-root',
+  imports: [SyntheseGroupeComponent, ListeEntrepreneursComponent],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
-  protected readonly suivi = httpResource<Suivi>(() => '/api/suivi');
-  protected readonly montant = montant;
-  protected readonly evolution = evolution;
+  protected readonly suivi = inject(SuiviService).suivi;
 }

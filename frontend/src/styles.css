@@ -23,3 +23,19 @@ body {
   font: 400 1rem/1.5 'IBM Plex Sans', system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+section {
+  margin-top: 2rem;
+}

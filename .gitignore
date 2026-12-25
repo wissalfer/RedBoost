@@ -1,0 +1,7 @@
+# Environnements de développement
+.idea/
+.vscode/
+
+# Système
+.DS_Store
+Thumbs.db
