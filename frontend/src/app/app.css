@@ -1,0 +1,274 @@
+main {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+header p {
+  margin-top: 0.375rem;
+  color: var(--encre-douce);
+}
+
+section {
+  margin-top: 2rem;
+}
+
+/* Groupe */
+.groupe {
+  padding: 1.25rem 1rem;
+  border-radius: 0.75rem;
+  background: #14453d;
+  color: #fff;
+}
+
+.groupe dl {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.groupe dl > div + div {
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(255 255 255 / 25%);
+}
+
+.groupe dd,
+.exclus {
+  color: #d3e4e0;
+}
+
+.groupe .chiffre {
+  color: #fff;
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.exclus {
+  margin-top: 1.25rem;
+}
+
+/* Liste : cartes sur mobile */
+table,
+tbody {
+  display: block;
+}
+
+thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+tbody tr {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem 0.5rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+tbody tr + tr {
+  margin-top: 0.75rem;
+}
+
+th,
+td {
+  padding: 0;
+  text-align: left;
+}
+
+.nom {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.evolution {
+  grid-column: 2 / -1;
+  grid-row: 1;
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.mesure::before {
+  content: attr(data-libelle);
+  display: block;
+  color: var(--encre-douce);
+  font-size: 0.875rem;
+}
+
+.manquante {
+  color: var(--alerte);
+}
+
+.hausse {
+  color: var(--hausse);
+}
+
+.baisse {
+  color: var(--baisse);
+}
+
+.notes {
+  grid-column: 1 / -1;
+  color: var(--encre-douce);
+  font-size: 0.875rem;
+}
+
+.notes:not(:has(p)) {
+  display: none;
+}
+
+.notes p + p {
+  margin-top: 0.375rem;
+}
+
+.notes .atypique {
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.375rem;
+  background: var(--alerte-fond);
+  color: var(--alerte);
+}
+
+.methode p {
+  max-width: 65ch;
+  color: var(--encre-douce);
+}
+
+.etat {
+  margin-top: 2rem;
+}
+
+button {
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #14453d;
+  color: #fff;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0d312b;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--hausse);
+  outline-offset: 2px;
+}
+
+/* Liste : tableau dès que la largeur le permet */
+@media (min-width: 48rem) {
+  main {
+    padding: 3rem 2rem 4rem;
+  }
+
+  .groupe {
+    padding: 1.5rem;
+  }
+
+  .groupe dl {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .groupe dl > div + div {
+    padding: 0 0 0 1.5rem;
+    border-top: 0;
+    border-left: 1px solid rgb(255 255 255 / 25%);
+  }
+
+  table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  thead {
+    position: static;
+    display: table-header-group;
+    clip-path: none;
+  }
+
+  tbody {
+    display: table-row-group;
+  }
+
+  tbody tr {
+    display: table-row;
+    border-top: 1px solid var(--filet);
+  }
+
+  th,
+  td,
+  .notes:not(:has(p)) {
+    display: table-cell;
+    padding: 0.875rem 0.75rem;
+    vertical-align: baseline;
+  }
+
+  th:first-child {
+    padding-left: 1.25rem;
+  }
+
+  thead th {
+    color: var(--encre-douce);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .nombre {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .nom,
+  .evolution {
+    font-size: 1rem;
+  }
+
+  .mesure::before {
+    content: none;
+  }
+
+  .notes {
+    width: 38%;
+  }
+
+  .notes,
+  .notes:not(:has(p)),
+  th:last-child {
+    padding-left: 1.5rem;
+  }
+}

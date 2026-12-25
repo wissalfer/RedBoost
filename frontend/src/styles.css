@@ -1,0 +1,25 @@
+:root {
+  --fond: #eef2f1;
+  --surface: #ffffff;
+  --encre: #15211f;
+  --encre-douce: #52625f;
+  --filet: #d3dcda;
+  --hausse: #0f6b57;
+  --baisse: #a8321f;
+  --alerte: #7a4b00;
+  --alerte-fond: #fff3d6;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font: 400 1rem/1.5 'IBM Plex Sans', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
